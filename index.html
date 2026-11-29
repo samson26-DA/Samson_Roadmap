@@ -176,7 +176,7 @@ function render(){T=S.plan?build(S.plan):[];D=S.plan?(S.done[S.plan.role]=S.done
 const v=U.view,tabs=[['home','Careers'],['progress','Progress'],['cal','Calendar'],['road','Roadmap'],['set','Settings']];
 $('#nav').innerHTML=tabs.map(([k,l])=>`<button data-a="nav" data-v="${k}" class="${k==v||(k=='home'&&v=='setup')?'on':''}">${l}</button>`).join('');
 $('#app').innerHTML=v=='home'?home():v=='setup'?formView(0):v=='set'?formView(1):!S.plan?empty():({progress,cal,road})[v]();
-$('#print').innerHTML=S.plan?`<h2>Rokesh Career Roadmap: ${ROLES[S.plan.role].n}</h2><table><tr><th>Date</th><th>Module</th><th>Topic</th><th>Hours</th><th>Done</th></tr>${T.map(t=>`<tr><td>${t.date}</td><td>${t.m.title}</td><td>${t.t.n}${t.parts>1?' (part '+t.part+')':''}</td><td>${t.dur}</td><td>${D[t.key]?'Yes':''}</td></tr>`).join('')}</table>`:''}
+$('#print').innerHTML=S.plan?`<h2>Samson Career Roadmap: ${ROLES[S.plan.role].n}</h2><table><tr><th>Date</th><th>Module</th><th>Topic</th><th>Hours</th><th>Done</th></tr>${T.map(t=>`<tr><td>${t.date}</td><td>${t.m.title}</td><td>${t.t.n}${t.parts>1?' (part '+t.part+')':''}</td><td>${t.dur}</td><td>${D[t.key]?'Yes':''}</td></tr>`).join('')}</table>`:''}
 const $=s=>document.querySelector(s);
 function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)}
 /* ---------- EVENTS ---------- */
